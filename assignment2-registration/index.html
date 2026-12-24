@@ -1,50 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Registration Form</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <main class="container">
-        <h1>Student Registration Form</h1>
-
-        <form id="studentForm" novalidate>
-            <label for="studentName">Student Name</label>
-            <input type="text" id="studentName" required>
-
-            <label for="email">Email</label>
-            <input type="email" id="email" required>
-
-            <label for="phone">Phone Number</label>
-            <input type="tel" id="phone" required>
-
-            <label for="dateOfBirth">Date of Birth</label>
-            <input type="date" id="dateOfBirth" required>
-
-            <label for="gender">Gender</label>
-            <select id="gender" required>
-                <option value="">Select gender</option>
-                <option value="Female">Female</option>
-                <option value="Male">Male</option>
-                <option value="Other">Other</option>
-            </select>
-
-            <label for="course">Course</label>
-            <input type="text" id="course" required>
-
-            <label for="college">College Name</label>
-            <input type="text" id="college" required>
-
-            <button type="submit">Submit</button>
-        </form>
-
-        <div id="message" aria-live="polite"></div>
-        <section id="registrationDetails" aria-live="polite"></section>
-    </main>
-
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="script.js"></script>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Registration Form | Harsh Tewari</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="site"><h1>Online Application / Registration Form</h1>
+<p>Web Lab Programming Assignment 2 &middot; HTML, CSS, JavaScript, jQuery and PHP</p></header>
+<main><section class="card"><h2>Student Registration</h2>
+<form id="regForm" action="process.php" method="POST" novalidate>
+<label>Full Name *</label><input type="text" name="name" id="name" placeholder="e.g. Your Full Name">
+<span class="error" id="e-name">Please enter your full name.</span>
+<label>USN *</label><input type="text" name="usn" id="usn" placeholder="e.g. 1BI*******">
+<span class="error" id="e-usn">Enter a valid USN (e.g. 1BI24CS068).</span>
+<label>Email *</label><input type="email" name="email" id="email" placeholder="you@example.com">
+<span class="error" id="e-email">Please enter a valid email address.</span>
+<label>Phone Number *</label><input type="tel" name="phone" id="phone" placeholder="10-digit mobile number">
+<span class="error" id="e-phone">Enter a valid 10-digit phone number.</span>
+<label>Branch *</label>
+<select name="branch" id="branch"><option value="">-- Select Branch --</option>
+<option>Computer Science and Engineering</option><option>Information Science and Engineering</option>
+<option>Electronics and Communication Engineering</option><option>Electrical and Electronics Engineering</option>
+<option>Mechanical Engineering</option><option>Civil Engineering</option></select>
+<span class="error" id="e-branch">Please select your branch.</span>
+<label>Semester *</label>
+<select name="semester" id="semester"><option value="">-- Select Semester --</option>
+<option>1</option><option>2</option><option>3</option><option>4</option>
+<option>5</option><option>6</option><option>7</option><option>8</option></select>
+<span class="error" id="e-semester">Please select your semester.</span>
+<label>Gender *</label>
+<div class="radio-row">
+<label><input type="radio" name="gender" value="Male"> Male</label>
+<label><input type="radio" name="gender" value="Female"> Female</label>
+<label><input type="radio" name="gender" value="Other"> Other</label></div>
+<span class="error" id="e-gender">Please select your gender.</span>
+<label>Date of Birth *</label><input type="date" name="dob" id="dob">
+<span class="error" id="e-dob">Please enter your date of birth.</span>
+<label>Address</label><textarea name="address" id="address" rows="3" placeholder="Enter your address"></textarea>
+<label>Course / Event Applying For *</label>
+<select name="course" id="course"><option value="">-- Select Course / Event --</option>
+<option>Web Technology Lab</option><option>Hackathon Registration</option>
+<option>Technical Workshop</option><option>Internship Application</option>
+<option>Placement Training</option></select>
+<span class="error" id="e-course">Please select a course / event.</span>
+<button class="btn" type="submit">Submit Application</button>
+<button class="btn secondary" type="reset">Reset</button>
+</form>
+<div id="result" style="margin-top:24px"></div>
+</section></main>
+<footer class="site">Harsh Tewari &middot; 1BI24CS068 &middot; 5th Sem A &middot; BIT CSE &middot; Hosted on GitHub Pages</footer>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="script.js"></script></body></html>

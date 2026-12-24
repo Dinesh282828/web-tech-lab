@@ -1,130 +1,80 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bio-data | Faizuddin</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harsh Tewari — Bio-data</title>
+<meta name="description" content="Bio-data of Harsh Tewari, B.E. Computer Science, Bangalore Institute of Technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    
-    
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="resume.html">Resume</a>
-      <a href="biodata.html">Bio-data</a>
-    </nav>
-  
-    <h2 style="text-align:center;">BIO-DATA</h2>
-    <hr>
 
-    <h2>FAIZUDDIN</h2>
+<nav>
+  <a class="brand" href="index.html">Harsh Tewari</a>
+  <div class="links">
+    <a href="index.html">Resume</a>
+    <a href="biodata.html" class="active">Bio-data</a>
+  </div>
+</nav>
 
-    <h3>Personal Details</h3>
+<main>
+  <header class="fade">
+    <h1>Bio-data</h1>
+    <p class="subtitle">Harsh Tewari &nbsp;·&nbsp; 5th Semester, Computer Science and Engineering</p>
+    <div class="actions">
+      <a class="btn primary" href="resume.pdf" download>Download Resume (PDF)</a>
+      <button class="btn ghost" id="printBtn" type="button">Print Bio-data</button>
+    </div>
+  </header>
 
-    <p>
-        <strong>Name:</strong> Faizuddin<br>
-        <strong>Email:</strong> Faizuddin8299@gmail.com<br>
-        <strong>Phone:</strong> +91 8881850571<br>
-        <strong>LinkedIn:</strong> LinkedIn.com/Faizuddin<br>
-        <strong>GitHub:</strong> GitHub.com/Faizuddin
-    </p>
-
-    <hr>
-
-    <h3>Educational Qualification</h3>
-
-    <table border="1" width="100%" cellpadding="5" cellspacing="0">
-
-        <tr>
-            <th>Qualification</th>
-            <th>Institution</th>
-            <th>Percentage / CGPA</th>
-        </tr>
-
-        <tr>
-            <td>BE</td>
-            <td>BIT</td>
-            <td>8.0 CGPA</td>
-        </tr>
-
-        <tr>
-            <td>PUC</td>
-            <td>St Anthony School</td>
-            <td>92.2%</td>
-        </tr>
-
-        <tr>
-            <td>SSLC</td>
-            <td>St Anthony School</td>
-            <td>78.4%</td>
-        </tr>
-
+  <section class="fade">
+    <h2>Personal Details</h2>
+    <table>
+      <tr><th scope="row">Name</th><td>Harsh Tewari</td></tr>
+      <tr><th scope="row">USN</th><td>1BI24CS068</td></tr>
+      <tr><th scope="row">Date of Birth</th><td>5 August 2005</td></tr>
+      <tr><th scope="row">Branch</th><td>Computer Science and Engineering</td></tr>
+      <tr><th scope="row">Semester</th><td>5th Semester</td></tr>
+      <tr><th scope="row">College</th><td>Bangalore Institute of Technology, Bangalore</td></tr>
+      <tr><th scope="row">Email</th><td><a href="mailto:harshtewari2005@gmail.com">harshtewari2005@gmail.com</a></td></tr>
+      <tr><th scope="row">Phone</th><td><a href="tel:+918006423415">+91 8006423415</a></td></tr>
+      <tr><th scope="row">LinkedIn</th><td><a href="https://www.linkedin.com/in/harsh-tewari-3164a2325/" target="_blank" rel="noopener">linkedin.com/in/harsh-tewari-3164a2325/</a></td></tr>
+      <tr><th scope="row">GitHub</th><td><a href="https://github.com/harshlamestuff" target="_blank" rel="noopener">github.com/harshlamestuff</a></td></tr>
     </table>
+  </section>
 
-    <h3>Technical Skills</h3>
+  <section class="fade">
+    <h2>Educational Qualifications</h2>
+    <table class="edu">
+      <thead>
+        <tr><th>Qualification</th><th>Institution</th><th>Year</th><th>Score</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>B.E. Computer Science</td><td>Bangalore Institute of Technology</td><td>2024 – 2028</td><td>CGPA 8.6 / 10</td></tr>
+        <tr><td>Intermediate (Class XII)</td><td>Delhi Public School, Roorkee</td><td>—</td><td>80.75%</td></tr>
+        <tr><td>Matriculation (Class X)</td><td>Delhi Public School, Roorkee</td><td>—</td><td>94.5%</td></tr>
+      </tbody>
+    </table>
+  </section>
 
-    <ul>
-        <li>Python</li>
-        <li>Java</li>
-        <li>C</li>
-        <li>HTML, CSS, JavaScript</li>
-        <li>MySQL and PostgreSQL</li>
-        <li>VS Code, Git and GitHub</li>
-    </ul>
+  <section class="fade">
+    <h2>Technical Skills</h2>
+    <table>
+      <tr><th scope="row">Languages</th><td>Python, C, C++, JavaScript, TypeScript, SQL</td></tr>
+      <tr><th scope="row">Web</th><td>HTML, CSS, React, Next.js, Node.js, REST APIs</td></tr>
+      <tr><th scope="row">Tools</th><td>Git, GitHub, Docker, AWS, DigitalOcean</td></tr>
+    </table>
+  </section>
+</main>
 
-    <h3>Projects</h3>
+<footer>
+  <span>Harsh Tewari · 1BI24CS068 · 5th Semester CSE, BIT Bangalore</span>
+  <span class="noprint">Web Lab Programming Assignment 1</span>
+</footer>
 
-    <ol>
-        <li>
-            <strong>Student Management System</strong>
-            <p>Developed using Python and MySQL to maintain student records.</p>
-        </li>
-
-        <li>
-            <strong>Online Portfolio</strong>
-            <p>Created using HTML and CSS to showcase skills and projects.</p>
-        </li>
-    </ol>
-
-    <h3>Certifications</h3>
-
-    <ul>
-        <li>Python Programming - Infosys Springboard</li>
-        <li>Introduction to Cybersecurity - Cisco Networking Academy</li>
-        <li>Web Development Fundamentals - IBM SkillBuild</li>
-        <li>Database Management Systems - NPTEL</li>
-    </ul>
-
-    <h3>Achievements</h3>
-
-    <ul>
-        <li>Participated in a National Level Hackathon.</li>
-        <li>Secured a position in Top 10 teams in a college-level coding competition.</li>
-        <li>Participated in a Technical Quiz Competition.</li>
-        <li>Successfully completed a Mini Project Exhibition.</li>
-    </ul>
-
-    <hr>
-
-    <p>
-        <strong>Declaration:</strong><br>
-        I hereby declare that the above information is true
-        and correct to the best of my knowledge.
-    </p>
-
-    <br>
-
-    
-
-    <p style="text-align:right;">
-        <strong>Signature</strong><br>
-        Faizuddin
-    </p>
-
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="script.js"></script>
 </body>
-
 </html>
