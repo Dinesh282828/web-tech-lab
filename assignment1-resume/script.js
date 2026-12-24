@@ -27,6 +27,8 @@ $(function () {
   });
 
   // 3. Project details start closed and slide open on click
+  // (no sliding for people who turned animations off in their settings)
+  $.fx.off = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   $(".project-details").hide();
 
   $(".project-title").on("click", function () {

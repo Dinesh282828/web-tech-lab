@@ -1,18 +1,22 @@
 /* Colours are kept in variables so dark mode only has to change these */
 :root {
   --page: #ffffff;
-  --text: #16211d;
-  --soft-text: #55635d;
-  --line: #d5ddd9;
-  --accent: #0b6b4b;
+  --text: #12372a;
+  --soft-text: #4c6359;
+  --line: #cddad3;
+  --band: #f6b92f;
+  --band-text: #12372a;
+  --highlight: #f6b92f;
 }
 
+/* Dark mode swaps the band: yellow with green text becomes green with yellow text */
 body.dark {
-  --page: #111815;
-  --text: #e8efeb;
-  --soft-text: #9fb0a8;
-  --line: #2c3833;
-  --accent: #6fd3a8;
+  --page: #0e211a;
+  --text: #eaf3ee;
+  --soft-text: #a3bcb0;
+  --line: #2b463a;
+  --band: #17493a;
+  --band-text: #f9c74f;
 }
 
 * {
@@ -23,79 +27,20 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--text);
-  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-family: "Archivo", Arial, sans-serif;
   font-size: 17px;
   line-height: 1.6;
 }
 
-a {
-  color: var(--accent);
-}
-
-/* ---------- Header ---------- */
-.site-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 24px;
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 20px;
-}
-
-.brand {
-  margin-right: auto;
-  color: var(--text);
-  font-weight: bold;
-  text-decoration: none;
-}
-
-nav a {
-  display: inline-block;
-  margin-right: 16px;
-  padding: 6px 0;
-  color: var(--soft-text);
-  text-decoration: none;
-}
-
-nav a:hover,
-nav a.current {
-  color: var(--text);
-  border-bottom: 2px solid var(--accent);
-}
-
-button {
-  padding: 8px 14px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-button:hover {
-  border-color: var(--accent);
-}
-
-/* ---------- Page ---------- */
-main {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 32px 20px;
-}
-
-h1 {
+/* Headings use the same font, stretched wider */
+h1,
+h2,
+h3,
+dt {
   margin: 0;
-  font-size: 40px;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
-h3 {
-  margin: 0;
-  font-size: 18px;
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 p,
@@ -107,43 +52,236 @@ ul {
   padding-left: 20px;
 }
 
+li {
+  margin-bottom: 6px;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--highlight);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  text-decoration-thickness: 4px;
+}
+
+/* Shown when moving through the page with the Tab key */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
 .meta {
   color: var(--soft-text);
-  font-size: 15px;
+  font-size: 16px;
 }
 
-.page-title .meta {
-  margin: 6px 0 0;
+/* ---------- Coloured band at the top ---------- */
+.band {
+  background: var(--band);
+  color: var(--band-text);
 }
 
-.page-title {
+/* Everything lines up in one centred column */
+.site-header,
+h1,
+.band-foot,
+main,
+footer {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.site-header {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 32px;
+  padding-top: 20px;
 }
 
-/* ---------- Resume and bio-data: heading on the left, content on the right ---------- */
-.row {
-  display: grid;
-  grid-template-columns: 160px 1fr;
-  gap: 24px;
-  padding: 24px 0;
-  border-top: 1px solid var(--line);
+nav a {
+  display: inline-block;
+  margin-right: 20px;
+  padding: 4px 0;
+  border-bottom: 3px solid transparent;
+  text-decoration: none;
 }
 
-.row h2 {
+nav a:hover,
+nav a.current {
+  border-bottom-color: currentColor;
+}
+
+nav a.current {
+  font-weight: 700;
+}
+
+h1 {
+  padding-top: 88px;
+  font-size: clamp(58px, 10.4vw, 116px); /* smallest, grows with the screen, largest */
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-indent: -0.05em; /* lines the big letter up with the text below */
+}
+
+.band-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px 48px;
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.band-foot p {
   margin: 0;
-  color: var(--accent);
-  font-size: 18px;
+  font-weight: 700;
+}
+
+.band a {
+  text-decoration-color: currentColor;
 }
 
 address {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
   font-style: normal;
 }
 
+button {
+  padding: 8px 14px;
+  border: 2px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#themeButton:hover,
+#printButton:hover {
+  background: var(--band-text);
+  color: var(--band);
+}
+
+#printButton {
+  margin-left: auto;
+}
+
+/* ---------- Sections: heading on the left, content on the right ---------- */
+main {
+  padding-top: 24px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 32px;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.row h2 {
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.row h3 {
+  font-size: 23px;
+}
+
+.row p,
+.row li {
+  max-width: 660px;
+}
+
+.lead {
+  font-size: 23px;
+  line-height: 1.45;
+}
+
+/* ---------- Projects ---------- */
+.project + .project {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.project .meta {
+  margin: 4px 0 12px;
+}
+
+.project-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  text-align: left;
+}
+
+.project-title:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--highlight);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 5px;
+}
+
+/* The plus sign turns into a cross when the project is open */
+.project-title::after {
+  content: "+";
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--highlight);
+  color: #12372a;
+  line-height: 30px;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.project-title.open::after {
+  transform: rotate(45deg);
+}
+
+/* ---------- Skills, drawn as the layers of a stack ---------- */
+.stack {
+  margin: 0;
+}
+
+.layer {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-items: baseline;
+  gap: 16px;
+  padding: 20px 24px;
+  color: #ffffff;
+}
+
+.layer dd {
+  margin: 0;
+}
+
+/* Each layer is darker than the one above it */
+.layer:nth-child(1) { background: #d3eadc; color: #12372a; }
+.layer:nth-child(2) { background: #93ccac; color: #12372a; }
+.layer:nth-child(3) { background: #2c7756; }
+.layer:nth-child(4) { background: #1e5b42; }
+.layer:nth-child(5) { background: #12372a; }
+
+/* ---------- Bio-data tables ---------- */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -151,84 +289,103 @@ table {
 
 th,
 td {
-  padding: 8px 12px 8px 0;
+  padding: 10px 16px 10px 0;
   border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
 }
 
+tr:last-child td,
+tr:last-child th[scope="row"] {
+  border-bottom: 0;
+}
+
 th {
   color: var(--soft-text);
-  font-weight: normal;
+  font-weight: 400;
 }
 
 th[scope="row"] {
-  width: 140px;
+  width: 180px;
 }
 
-.project {
-  margin-bottom: 16px;
-}
-
-.project-title {
-  padding: 0;
-  border: 0;
-  font-size: 18px;
-  font-weight: bold;
-  text-align: left;
-}
-
-.project-title::before {
-  content: "+ ";
-  color: var(--accent);
-}
-
-.project-title.open::before {
-  content: "\2212  ";
+td {
+  font-weight: 600;
 }
 
 footer {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 20px;
+  padding-top: 32px;
+  padding-bottom: 40px;
   color: var(--soft-text);
   font-size: 15px;
 }
 
 /* ---------- Phones ---------- */
-@media (max-width: 640px) {
-  .site-header {
-    gap: 8px;
-    font-size: 15px;
+@media (max-width: 700px) {
+  h1 {
+    padding-top: 56px;
   }
 
-  nav a {
-    margin-right: 6px;
+  address {
+    flex-direction: column;
   }
 
-  #themeButton {
-    padding: 6px 10px;
+  #printButton {
+    margin-left: 0;
   }
 
   .row {
     grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 28px 0;
   }
 
-  .row {
-    gap: 8px;
+  .lead,
+  .row h3 {
+    font-size: 20px;
   }
 
-  td,
-  th {
+  .layer {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: 14px 16px;
+  }
+
+  th,
+  td {
+    padding-right: 10px;
     font-size: 15px;
+  }
+
+  th[scope="row"] {
+    width: 120px;
   }
 }
 
-/* ---------- Printing ---------- */
+/* ---------- People who turn animations off ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .project-title::after {
+    transition: none;
+  }
+}
+
+/* ---------- Printing: black on white, even from dark mode ---------- */
 @media print {
+  :root,
+  body.dark {
+    --page: #ffffff;
+    --text: #000000;
+    --soft-text: #333333;
+    --line: #999999;
+    --band: #ffffff;
+    --band-text: #000000;
+    --highlight: #000000;
+  }
+
   .site-header,
   footer,
-  button#printButton {
+  #printButton,
+  .project-title::after {
     display: none;
   }
 
@@ -237,15 +394,66 @@ footer {
     display: block !important;
   }
 
-  .project-title::before {
-    content: "" !important;
+  body {
+    font-size: 12px;
+    line-height: 1.45;
   }
 
-  body {
-    font-size: 13px;
+  h1 {
+    padding-top: 0;
+    font-size: 44px;
+  }
+
+  .band-foot {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  main {
+    padding-top: 0;
+    border-top: 2px solid #000000;
   }
 
   .row {
+    grid-template-columns: 130px 1fr;
+    gap: 16px;
     padding: 12px 0;
+  }
+
+  .row h2,
+  .row h3,
+  .lead {
+    font-size: 14px;
+  }
+
+  .project + .project {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+
+  .meta {
+    font-size: 12px;
+  }
+
+  p,
+  ul,
+  .project .meta {
+    margin-bottom: 6px;
+  }
+
+  li {
+    margin-bottom: 2px;
+  }
+
+  .stack .layer {
+    padding: 3px 0;
+    background: none;
+    color: #000000;
+  }
+
+  th,
+  td {
+    padding: 4px 12px 4px 0;
+    font-size: 12px;
   }
 }

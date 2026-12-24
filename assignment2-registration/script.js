@@ -21,6 +21,29 @@ $(function () {
     $(".error").text("");
   }
 
+  // Light one window for each required question that has an answer
+  function lightWindows() {
+    const boxes = $("#fullName, #email, #phone, #dob, #college, #branch, #semester");
+    let done = boxes.filter(function () {
+      return $(this).val().trim() !== "";
+    }).length;
+
+    if ($('input[name="gender"]:checked').length > 0) {
+      done = done + 1;
+    }
+    if ($('input[name="skills[]"]:checked').length > 0) {
+      done = done + 1;
+    }
+
+    $(".window").each(function (index) {
+      $(this).toggleClass("lit", index < done);
+    });
+    $("#doneCount").text(done);
+  }
+
+  form.on("input change", lightWindows);
+  lightWindows(); // the browser may have kept old answers after "Go back"
+
   form.on("submit", function (event) {
     clearErrors();
 
@@ -78,6 +101,8 @@ $(function () {
   form.on("reset", function () {
     clearErrors();
     $("#ideaCount").text(0);
+    $("#doneCount").text(0);
+    $(".window").removeClass("lit");
   });
 
 });

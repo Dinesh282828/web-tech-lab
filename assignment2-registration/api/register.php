@@ -106,41 +106,50 @@ if ($isValid) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= $isValid ? "Registered" : "Check your details" ?> | Night Build 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400..700&display=swap">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
 <?php if ($isValid): ?>
 
-  <header>
+  <header class="result">
     <h1>You're registered</h1>
     <p>Print this slip or save it as a PDF.</p>
   </header>
 
   <main>
-    <section class="slip">
-      <div class="slip-top">
-        <div>
-          <p class="slip-event">Night Build 2027</p>
-          <p class="slip-name"><?= safe($fullName) ?></p>
+    <section class="pass slip">
+      <div class="slip-main">
+        <p class="slip-name"><?= safe($fullName) ?></p>
+        <table>
+          <tr><th scope="row">Email</th><td><?= safe($email) ?></td></tr>
+          <tr><th scope="row">Mobile</th><td><?= safe($phone) ?></td></tr>
+          <tr><th scope="row">Date of birth</th><td><?= $birthDate->format("j F Y") ?></td></tr>
+          <tr><th scope="row">Gender</th><td><?= safe($gender) ?></td></tr>
+          <tr><th scope="row">College</th><td><?= safe($college) ?></td></tr>
+          <tr><th scope="row">Branch</th><td><?= safe($branch) ?></td></tr>
+          <tr><th scope="row">Semester</th><td><?= safe($semester) ?></td></tr>
+          <tr><th scope="row">Skills</th><td><?= safe(implode(", ", $skills)) ?></td></tr>
+<?php if ($idea !== ""): ?>
+          <tr><th scope="row">Idea</th><td><?= nl2br(safe($idea)) ?></td></tr>
+<?php endif; ?>
+          <tr><th scope="row">Registered on</th><td><?= $registeredOn ?></td></tr>
+        </table>
+      </div>
+
+      <!-- The tear-off part of the pass, with every window lit -->
+      <div class="stub">
+        <p class="slip-event">Night Build 2027</p>
+        <div class="windows" aria-hidden="true">
+<?php for ($i = 1; $i <= 9; $i++): ?>
+          <span class="window lit"></span>
+<?php endfor; ?>
         </div>
         <p class="slip-id"><?= $registrationId ?></p>
       </div>
-
-      <table>
-        <tr><th scope="row">Email</th><td><?= safe($email) ?></td></tr>
-        <tr><th scope="row">Mobile</th><td><?= safe($phone) ?></td></tr>
-        <tr><th scope="row">Date of birth</th><td><?= $birthDate->format("j F Y") ?></td></tr>
-        <tr><th scope="row">Gender</th><td><?= safe($gender) ?></td></tr>
-        <tr><th scope="row">College</th><td><?= safe($college) ?></td></tr>
-        <tr><th scope="row">Branch</th><td><?= safe($branch) ?></td></tr>
-        <tr><th scope="row">Semester</th><td><?= safe($semester) ?></td></tr>
-        <tr><th scope="row">Skills</th><td><?= safe(implode(", ", $skills)) ?></td></tr>
-<?php if ($idea !== ""): ?>
-        <tr><th scope="row">Idea</th><td><?= nl2br(safe($idea)) ?></td></tr>
-<?php endif; ?>
-        <tr><th scope="row">Registered on</th><td><?= $registeredOn ?></td></tr>
-      </table>
     </section>
 
     <div class="actions">
@@ -151,7 +160,7 @@ if ($isValid) {
 
 <?php else: ?>
 
-  <header>
+  <header class="result">
     <h1>Check your details</h1>
     <p>The form was not submitted because of these problems:</p>
   </header>
@@ -168,6 +177,10 @@ if ($isValid) {
   </main>
 
 <?php endif; ?>
+
+  <footer>
+    <p>This is a sample event, and nothing you enter is stored.</p>
+  </footer>
 
 </body>
 </html>

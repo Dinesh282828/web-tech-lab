@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Register | Night Build 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400..700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,9 +16,19 @@
     <p>Student hackathon registration. Fill in the form to get your registration slip.</p>
   </header>
 
+  <!-- One window for each required question. script.js lights them up. -->
+  <div class="progress">
+    <div class="windows" aria-hidden="true">
+      <span class="window"></span><span class="window"></span><span class="window"></span>
+      <span class="window"></span><span class="window"></span><span class="window"></span>
+      <span class="window"></span><span class="window"></span><span class="window"></span>
+    </div>
+    <p><span id="doneCount">0</span> of 9 answered</p>
+  </div>
+
   <main>
     <!-- On submit, the browser sends these fields to api/register.php -->
-    <form id="registrationForm" action="/api/register.php" method="post">
+    <form id="registrationForm" class="pass" action="/api/register.php" method="post">
 
       <fieldset>
         <legend>About you</legend>
@@ -120,8 +133,11 @@
         </div>
       </fieldset>
 
-      <button type="submit">Register</button>
-      <button type="reset" class="plain">Clear form</button>
+      <!-- The tear-off strip at the bottom of the pass -->
+      <div class="stub">
+        <button type="submit">Register</button>
+        <button type="reset" class="plain">Clear form</button>
+      </div>
     </form>
   </main>
 

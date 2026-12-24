@@ -4,41 +4,40 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Resume | Dinesh Balwan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- The same header is used on both pages -->
-  <header class="site-header">
-    <a class="brand" href="index.html">Dinesh Balwan</a>
-    <nav>
-      <a href="index.html">Resume</a>
-      <a href="biodata.html">Bio-data</a>
-    </nav>
-    <button id="themeButton" type="button">Dark</button>
+  <!-- Both pages start with this coloured band: menu, big title, details -->
+  <header class="band">
+    <div class="site-header">
+      <nav>
+        <a href="index.html">Resume</a>
+        <a href="biodata.html">Bio-data</a>
+      </nav>
+      <button id="themeButton" type="button">Dark</button>
+    </div>
+
+    <h1>Dinesh Balwan</h1>
+
+    <div class="band-foot">
+      <p>Full-stack developer, Bengaluru</p>
+      <address>
+        <a href="mailto:dineshbalwan103@gmail.com">dineshbalwan103@gmail.com</a>
+        <a href="https://github.com/Dinesh282828">github.com/Dinesh282828</a>
+        <a href="https://www.linkedin.com/in/dinesh-balwan/">linkedin.com/in/dinesh-balwan</a>
+      </address>
+      <button id="printButton" type="button">Print or save as PDF</button>
+    </div>
   </header>
 
   <main>
-    <div class="page-title">
-      <div>
-        <h1>Dinesh Balwan</h1>
-        <p class="meta">Full-stack developer, Bengaluru</p>
-      </div>
-      <button id="printButton" type="button">Print or save as PDF</button>
-    </div>
-
-    <section class="row">
-      <h2>Contact</h2>
-      <address>
-        <a href="mailto:dineshbalwan103@gmail.com">dineshbalwan103@gmail.com</a><br>
-        <a href="https://github.com/Dinesh282828">github.com/Dinesh282828</a><br>
-        <a href="https://www.linkedin.com/in/dinesh-balwan/">linkedin.com/in/dinesh-balwan</a>
-      </address>
-    </section>
-
     <section class="row">
       <h2>Summary</h2>
-      <p>
+      <p class="lead">
         Full-stack developer who has shipped a production marketplace for a paying
         client and built a timetabling engine from scratch. Strongest on the
         backend: API security, data modelling and scheduling logic.
@@ -87,13 +86,14 @@
 
     <section class="row">
       <h2>Skills</h2>
-      <table>
-        <tr><th scope="row">Languages</th><td>JavaScript, TypeScript, Python, Java, C, SQL</td></tr>
-        <tr><th scope="row">Backend</th><td>Node.js, Express, REST APIs, session and JWT auth</td></tr>
-        <tr><th scope="row">Frontend</th><td>HTML, CSS, React, Next.js, Tailwind CSS</td></tr>
-        <tr><th scope="row">Databases</th><td>MongoDB, PostgreSQL, SQLite</td></tr>
-        <tr><th scope="row">Tools</th><td>Git, Vercel, Render, Cloudinary, Linux command line</td></tr>
-      </table>
+      <!-- Skills drawn as a stack: each layer is one row, coloured in style.css -->
+      <dl class="stack">
+        <div class="layer"><dt>Frontend</dt><dd>HTML, CSS, React, Next.js, Tailwind CSS</dd></div>
+        <div class="layer"><dt>Backend</dt><dd>Node.js, Express, REST APIs, session and JWT auth</dd></div>
+        <div class="layer"><dt>Databases</dt><dd>MongoDB, PostgreSQL, SQLite</dd></div>
+        <div class="layer"><dt>Languages</dt><dd>JavaScript, TypeScript, Python, Java, C, SQL</dd></div>
+        <div class="layer"><dt>Tools</dt><dd>Git, Vercel, Render, Cloudinary, Linux command line</dd></div>
+      </dl>
     </section>
 
     <section class="row">
