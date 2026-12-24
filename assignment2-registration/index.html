@@ -1,151 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Register | Night Build 2027</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400..700&display=swap">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-  <header>
-    <h1>Night Build 2027</h1>
-    <p>Student hackathon registration. Fill in the form to get your registration slip.</p>
-  </header>
-
-  <!-- One window for each required question. script.js lights them up. -->
-  <div class="progress">
-    <div class="windows" aria-hidden="true">
-      <span class="window"></span><span class="window"></span><span class="window"></span>
-      <span class="window"></span><span class="window"></span><span class="window"></span>
-      <span class="window"></span><span class="window"></span><span class="window"></span>
-    </div>
-    <p><span id="doneCount">0</span> of 9 answered</p>
-  </div>
-
-  <main>
-    <!-- On submit, the browser sends these fields to api/register.php -->
-    <form id="registrationForm" class="pass" action="/api/register.php" method="post">
-
-      <fieldset>
-        <legend>About you</legend>
-
-        <div class="field">
-          <label for="fullName">Full name</label>
-          <input type="text" id="fullName" name="fullName" maxlength="60" autocomplete="name" required>
-          <p class="error"></p>
-        </div>
-
-        <div class="two-columns">
-          <div class="field">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" maxlength="100" autocomplete="email" required>
-            <p class="error"></p>
-          </div>
-
-          <div class="field">
-            <label for="phone">Mobile number (10 digits)</label>
-            <input type="tel" id="phone" name="phone" maxlength="10" inputmode="numeric" required>
-            <p class="error"></p>
-          </div>
-        </div>
-
-        <div class="two-columns">
-          <div class="field">
-            <label for="dob">Date of birth</label>
-            <input type="date" id="dob" name="dob" required>
-            <p class="error"></p>
-          </div>
-
-          <div class="field" id="genderField">
-            <span class="label">Gender</span>
-            <label class="choice"><input type="radio" name="gender" value="Male" required> Male</label>
-            <label class="choice"><input type="radio" name="gender" value="Female"> Female</label>
-            <label class="choice"><input type="radio" name="gender" value="Other"> Other</label>
-            <p class="error"></p>
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>College</legend>
-
-        <div class="field">
-          <label for="college">College name</label>
-          <input type="text" id="college" name="college" maxlength="100" required>
-          <p class="error"></p>
-        </div>
-
-        <div class="two-columns">
-          <div class="field">
-            <label for="branch">Branch</label>
-            <select id="branch" name="branch" required>
-              <option value="">Choose one</option>
-              <option>Computer Science</option>
-              <option>Information Science</option>
-              <option>Electronics and Communication</option>
-              <option>Mechanical</option>
-              <option>Civil</option>
-              <option>Other</option>
-            </select>
-            <p class="error"></p>
-          </div>
-
-          <div class="field">
-            <label for="semester">Semester</label>
-            <select id="semester" name="semester" required>
-              <option value="">Choose one</option>
-              <option>1</option>
-              <option>2</option>
-              <option>3</option>
-              <option>4</option>
-              <option>5</option>
-              <option>6</option>
-              <option>7</option>
-              <option>8</option>
-            </select>
-            <p class="error"></p>
-          </div>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Your build</legend>
-
-        <div class="field" id="skillsField">
-          <span class="label">Skills (pick at least one)</span>
-          <!-- The [] in the name makes PHP collect the ticked boxes into an array -->
-          <label class="choice"><input type="checkbox" name="skills[]" value="Frontend"> Frontend</label>
-          <label class="choice"><input type="checkbox" name="skills[]" value="Backend"> Backend</label>
-          <label class="choice"><input type="checkbox" name="skills[]" value="Design"> Design</label>
-          <label class="choice"><input type="checkbox" name="skills[]" value="Machine learning"> Machine learning</label>
-          <label class="choice"><input type="checkbox" name="skills[]" value="Hardware"> Hardware</label>
-          <p class="error"></p>
-        </div>
-
-        <div class="field">
-          <label for="idea">What do you want to build? (optional)</label>
-          <textarea id="idea" name="idea" rows="4" maxlength="300"></textarea>
-          <p class="hint"><span id="ideaCount">0</span> of 300 characters</p>
-        </div>
-      </fieldset>
-
-      <!-- The tear-off strip at the bottom of the pass -->
-      <div class="stub">
-        <button type="submit">Register</button>
-        <button type="reset" class="plain">Clear form</button>
-      </div>
-    </form>
-  </main>
-
-  <footer>
-    <p>Web Technology Lab, Programming Assignment 2. This is a sample event, and nothing you enter is stored.</p>
-  </footer>
-
-  <script src="https://code.jquery.com/jquery-4.1.0.min.js"></script>
-  <script src="script.js"></script>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Registration Form | Harsh Tewari</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="site"><h1>Online Application / Registration Form</h1>
+<p>Web Lab Programming Assignment 2 &middot; HTML, CSS, JavaScript, jQuery and PHP</p></header>
+<main><section class="card"><h2>Student Registration</h2>
+<form id="regForm" action="process.php" method="POST" novalidate>
+<label>Full Name *</label><input type="text" name="name" id="name" placeholder="e.g. Your Full Name">
+<span class="error" id="e-name">Please enter your full name.</span>
+<label>USN *</label><input type="text" name="usn" id="usn" placeholder="e.g. 1BI*******">
+<span class="error" id="e-usn">Enter a valid USN (e.g. 1BI24CS068).</span>
+<label>Email *</label><input type="email" name="email" id="email" placeholder="you@example.com">
+<span class="error" id="e-email">Please enter a valid email address.</span>
+<label>Phone Number *</label><input type="tel" name="phone" id="phone" placeholder="10-digit mobile number">
+<span class="error" id="e-phone">Enter a valid 10-digit phone number.</span>
+<label>Branch *</label>
+<select name="branch" id="branch"><option value="">-- Select Branch --</option>
+<option>Computer Science and Engineering</option><option>Information Science and Engineering</option>
+<option>Electronics and Communication Engineering</option><option>Electrical and Electronics Engineering</option>
+<option>Mechanical Engineering</option><option>Civil Engineering</option></select>
+<span class="error" id="e-branch">Please select your branch.</span>
+<label>Semester *</label>
+<select name="semester" id="semester"><option value="">-- Select Semester --</option>
+<option>1</option><option>2</option><option>3</option><option>4</option>
+<option>5</option><option>6</option><option>7</option><option>8</option></select>
+<span class="error" id="e-semester">Please select your semester.</span>
+<label>Gender *</label>
+<div class="radio-row">
+<label><input type="radio" name="gender" value="Male"> Male</label>
+<label><input type="radio" name="gender" value="Female"> Female</label>
+<label><input type="radio" name="gender" value="Other"> Other</label></div>
+<span class="error" id="e-gender">Please select your gender.</span>
+<label>Date of Birth *</label><input type="date" name="dob" id="dob">
+<span class="error" id="e-dob">Please enter your date of birth.</span>
+<label>Address</label><textarea name="address" id="address" rows="3" placeholder="Enter your address"></textarea>
+<label>Course / Event Applying For *</label>
+<select name="course" id="course"><option value="">-- Select Course / Event --</option>
+<option>Web Technology Lab</option><option>Hackathon Registration</option>
+<option>Technical Workshop</option><option>Internship Application</option>
+<option>Placement Training</option></select>
+<span class="error" id="e-course">Please select a course / event.</span>
+<button class="btn" type="submit">Submit Application</button>
+<button class="btn secondary" type="reset">Reset</button>
+</form>
+<div id="result" style="margin-top:24px"></div>
+</section></main>
+<footer class="site">Harsh Tewari &middot; 1BI24CS068 &middot; 5th Sem A &middot; BIT CSE &middot; Hosted on GitHub Pages</footer>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="script.js"></script></body></html>

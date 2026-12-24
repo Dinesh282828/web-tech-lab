@@ -1,100 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bio-data | Dinesh Balwan</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harsh Tewari — Bio-data</title>
+<meta name="description" content="Bio-data of Harsh Tewari, B.E. Computer Science, Bangalore Institute of Technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="band">
-    <div class="site-header">
-      <nav>
-        <a href="index.html">Resume</a>
-        <a href="biodata.html">Bio-data</a>
-      </nav>
-      <button id="themeButton" type="button">Dark</button>
-    </div>
+<nav>
+  <a class="brand" href="index.html">Harsh Tewari</a>
+  <div class="links">
+    <a href="index.html">Resume</a>
+    <a href="biodata.html" class="active">Bio-data</a>
+  </div>
+</nav>
 
+<main>
+  <header class="fade">
     <h1>Bio-data</h1>
-
-    <div class="band-foot">
-      <p>Dinesh Balwan</p>
-      <button id="printButton" type="button">Print or save as PDF</button>
+    <p class="subtitle">Harsh Tewari &nbsp;·&nbsp; 5th Semester, Computer Science and Engineering</p>
+    <div class="actions">
+      <a class="btn primary" href="resume.pdf" download>Download Resume (PDF)</a>
+      <button class="btn ghost" id="printBtn" type="button">Print Bio-data</button>
     </div>
   </header>
 
-  <main>
-    <section class="row">
-      <h2>Personal</h2>
-      <table>
-        <tr><th scope="row">Full name</th><td>Dinesh Balwan</td></tr>
-        <tr><th scope="row">Birthday</th><td>28 September</td></tr>
-        <tr><th scope="row">Gender</th><td>Male</td></tr>
-        <tr><th scope="row">Nationality</th><td>Indian</td></tr>
-        <tr><th scope="row">Home town</th><td>Gurgaon, Haryana</td></tr>
-        <tr><th scope="row">Lives in</th><td>Bengaluru, Karnataka</td></tr>
-      </table>
-    </section>
+  <section class="fade">
+    <h2>Personal Details</h2>
+    <table>
+      <tr><th scope="row">Name</th><td>Harsh Tewari</td></tr>
+      <tr><th scope="row">USN</th><td>1BI24CS068</td></tr>
+      <tr><th scope="row">Date of Birth</th><td>5 August 2005</td></tr>
+      <tr><th scope="row">Branch</th><td>Computer Science and Engineering</td></tr>
+      <tr><th scope="row">Semester</th><td>5th Semester</td></tr>
+      <tr><th scope="row">College</th><td>Bangalore Institute of Technology, Bangalore</td></tr>
+      <tr><th scope="row">Email</th><td><a href="mailto:harshtewari2005@gmail.com">harshtewari2005@gmail.com</a></td></tr>
+      <tr><th scope="row">Phone</th><td><a href="tel:+918006423415">+91 8006423415</a></td></tr>
+      <tr><th scope="row">LinkedIn</th><td><a href="https://www.linkedin.com/in/harsh-tewari-3164a2325/" target="_blank" rel="noopener">linkedin.com/in/harsh-tewari-3164a2325/</a></td></tr>
+      <tr><th scope="row">GitHub</th><td><a href="https://github.com/harshlamestuff" target="_blank" rel="noopener">github.com/harshlamestuff</a></td></tr>
+    </table>
+  </section>
 
-    <section class="row">
-      <h2>Family</h2>
-      <table>
-        <tr><th scope="row">Father's name</th><td>Rajesh Balwan</td></tr>
-        <tr><th scope="row">Mother's name</th><td>Kiran Balwan</td></tr>
-      </table>
-    </section>
+  <section class="fade">
+    <h2>Educational Qualifications</h2>
+    <table class="edu">
+      <thead>
+        <tr><th>Qualification</th><th>Institution</th><th>Year</th><th>Score</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>B.E. Computer Science</td><td>Bangalore Institute of Technology</td><td>2024 – 2028</td><td>CGPA 8.6 / 10</td></tr>
+        <tr><td>Intermediate (Class XII)</td><td>Delhi Public School, Roorkee</td><td>—</td><td>80.75%</td></tr>
+        <tr><td>Matriculation (Class X)</td><td>Delhi Public School, Roorkee</td><td>—</td><td>94.5%</td></tr>
+      </tbody>
+    </table>
+  </section>
 
-    <section class="row">
-      <h2>Education</h2>
-      <table>
-        <thead>
-          <tr><th scope="col">Level</th><th scope="col">Institution</th><th scope="col">Year</th><th scope="col">Score</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>B.E. (CSE)</td><td>Bangalore Institute of Technology</td><td>2028 (expected)</td><td>9.2 CGPA</td></tr>
-          <tr><td>Class 12 (CBSE)</td><td>Dhruva Public School, New Delhi</td><td>2023</td><td>79%</td></tr>
-          <tr><td>Class 10 (CBSE)</td><td>Yaduvanshi Shiksha Niketan, Gurugram</td><td>2021</td><td>88.6%</td></tr>
-        </tbody>
-      </table>
-    </section>
+  <section class="fade">
+    <h2>Technical Skills</h2>
+    <table>
+      <tr><th scope="row">Languages</th><td>Python, C, C++, JavaScript, TypeScript, SQL</td></tr>
+      <tr><th scope="row">Web</th><td>HTML, CSS, React, Next.js, Node.js, REST APIs</td></tr>
+      <tr><th scope="row">Tools</th><td>Git, GitHub, Docker, AWS, DigitalOcean</td></tr>
+    </table>
+  </section>
+</main>
 
-    <section class="row">
-      <h2>Languages</h2>
-      <ul>
-        <li>Hindi (mother tongue)</li>
-        <li>English</li>
-      </ul>
-    </section>
+<footer>
+  <span>Harsh Tewari · 1BI24CS068 · 5th Semester CSE, BIT Bangalore</span>
+  <span class="noprint">Web Lab Programming Assignment 1</span>
+</footer>
 
-    <section class="row">
-      <h2>Interests</h2>
-      <ul>
-        <li>Backend development and application security</li>
-        <li>Reading</li>
-        <li>Movies</li>
-        <li>Working out</li>
-      </ul>
-    </section>
-
-    <section class="row">
-      <h2>Declaration</h2>
-      <div>
-        <p>I declare that the information given above is true to the best of my knowledge.</p>
-        <p class="meta">Dinesh Balwan, Bengaluru</p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>Web Technology Lab, Programming Assignment 1</p>
-  </footer>
-
-  <script src="https://code.jquery.com/jquery-4.1.0.min.js"></script>
-  <script src="script.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
