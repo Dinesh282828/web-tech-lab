@@ -1,0 +1,251 @@
+/* Colours are kept in variables so dark mode only has to change these */
+:root {
+  --page: #ffffff;
+  --text: #16211d;
+  --soft-text: #55635d;
+  --line: #d5ddd9;
+  --accent: #0b6b4b;
+}
+
+body.dark {
+  --page: #111815;
+  --text: #e8efeb;
+  --soft-text: #9fb0a8;
+  --line: #2c3833;
+  --accent: #6fd3a8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.brand {
+  margin-right: auto;
+  color: var(--text);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav a {
+  display: inline-block;
+  margin-right: 16px;
+  padding: 6px 0;
+  color: var(--soft-text);
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a.current {
+  color: var(--text);
+  border-bottom: 2px solid var(--accent);
+}
+
+button {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+/* ---------- Page ---------- */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+p,
+ul {
+  margin: 0 0 12px;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+.meta {
+  color: var(--soft-text);
+  font-size: 15px;
+}
+
+.page-title .meta {
+  margin: 6px 0 0;
+}
+
+.page-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+/* ---------- Resume and bio-data: heading on the left, content on the right ---------- */
+.row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.row h2 {
+  margin: 0;
+  color: var(--accent);
+  font-size: 18px;
+}
+
+address {
+  font-style: normal;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: var(--soft-text);
+  font-weight: normal;
+}
+
+th[scope="row"] {
+  width: 140px;
+}
+
+.project {
+  margin-bottom: 16px;
+}
+
+.project-title {
+  padding: 0;
+  border: 0;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: left;
+}
+
+.project-title::before {
+  content: "+ ";
+  color: var(--accent);
+}
+
+.project-title.open::before {
+  content: "\2212  ";
+}
+
+footer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  color: var(--soft-text);
+  font-size: 15px;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  .site-header {
+    gap: 8px;
+    font-size: 15px;
+  }
+
+  nav a {
+    margin-right: 6px;
+  }
+
+  #themeButton {
+    padding: 6px 10px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .row {
+    gap: 8px;
+  }
+
+  td,
+  th {
+    font-size: 15px;
+  }
+}
+
+/* ---------- Printing ---------- */
+@media print {
+  .site-header,
+  footer,
+  button#printButton {
+    display: none;
+  }
+
+  /* Show every project, even the closed ones */
+  .project-details {
+    display: block !important;
+  }
+
+  .project-title::before {
+    content: "" !important;
+  }
+
+  body {
+    font-size: 13px;
+  }
+
+  .row {
+    padding: 12px 0;
+  }
+}
